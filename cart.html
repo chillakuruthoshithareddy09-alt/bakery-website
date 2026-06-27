@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="invoice">
+
+<h1>🧾 Checkout</h1>
+
+<h2>Items:</h2>
+
+<table class="cart-table">
+    <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+
+    {% for item in cart %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>₹{{ item.price * item.quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2 class="total">Total: ₹{{ total }}</h2>
+
+<hr>
+
+<h2>Enter Details</h2>
+
+<form method="POST" action="/place_order">
+
+<input type="text" name="customer_name" placeholder="Your Name" required><br><br>
+<input type="text" name="phone" placeholder="Phone Number" required><br><br>
+<textarea name="address" placeholder="Address" required></textarea><br><br>
+
+<h3>Payment Method</h3>
+
+<select name="payment">
+    <option>Cash on Delivery</option>
+    <option>UPI</option>
+    <option>Card</option>
+</select>
+
+<br><br>
+
+<button class="btn">Place Order</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

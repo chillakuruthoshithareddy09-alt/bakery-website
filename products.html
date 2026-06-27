@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu - Golden Crust Bakery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Golden Crust Bakery</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Menu</a>
+        <a href="/cart">Cart 🛒 ({{ session.get('cart', []) | sum(attribute='quantity') if session.get('cart') else 0 }})</a>
+        <a href="/contact">Contact</a>
+        <a href="/about">About</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="categories">
+
+        <button onclick="filterItems('all')">All</button>
+        <button onclick="filterItems('cakes')">cakes</button>
+        <button onclick="filterItems('pastries')">Pastries</button>
+        <button onclick="filterItems('cupcakes')">Cupcakes</button>
+        <button onclick="filterItems('cookies')">Cookies</button>
+        <button onclick="filterItems('donuts')">Donuts</button>
+        <button onclick="filterItems('bread')">Bread</button>
+        <button onclick="filterItems('sweets')">Sweets</button>
+        <button onclick="filterItems('desserts & ice cream')">Desserts & Ice Creams</button>
+        <button onclick="filterItems('beverages')">Beverages</button>
+        <button onclick="filterItems('snacks & fastfood')">Snacks & Fast Food</button>
+        <button onclick="filterItems('colddrinks')">Coldrinks</button>
+        <button onclick="filterItems('chips')">Chips</button>
+
+    </div>
+
+</div>
+
+<!-- CAKES -->
+<h2>Cakes</h2>
+<div class="products">
+
+    <div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/black_forest_cake.jpg') }}">
+<h3>Black Forest Cake</h3>
+<p>₹470/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Black Forest Cake">
+<input type="hidden" name="price" value="470">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/pine_cake.jpg') }}">
+<h3>Pine apple Cake</h3>
+<p>₹430/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Pine apple Cake">
+<input type="hidden" name="price" value="340">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/chocolate_cake.jpg') }}">
+<h3>Chocolate Cake</h3>
+<p>₹350/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chocolate Cake">
+<input type="hidden" name="price" value="350">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/vanilla_cake.jpg') }}">
+<h3>Vanilla Cake</h3>
+<p>₹320/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Vanilla Cake">
+<input type="hidden" name="price" value="300">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/red_velvet_cake.jpg') }}">
+<h3>Red Velvet Cake</h3>
+<p>₹400/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Red Velvet Cake">
+<input type="hidden" name="price" value="400">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/strawberry_cake.jpg') }}">
+<h3>Strawberry Cake</h3>
+<p>₹370/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Strawberry Cake">
+<input type="hidden" name="price" value="370">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/honey_cake.jpg') }}">
+<h3>Honey Cake</h3>
+<p>₹300/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Honey Cake">
+<input type="hidden" name="price" value="300">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/plum_cake.jpg') }}">
+<h3>Plum Cake</h3>
+<p>₹500/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Plum Cake">
+<input type="hidden" name="price" value="500">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/doll_cake.jpg') }}">
+<h3>Doll Cake</h3>
+<p>₹399/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Doll Cake">
+<input type="hidden" name="price" value="399">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+
+<div class="card" data-category="cakes">
+<img src="{{ url_for('static', filename='images/pinata_cake.jpg') }}">
+<h3>Pinata Cake</h3>
+<p>₹600/kg</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Pinata Cake">
+<input type="hidden" name="price" value="600">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- PASTRIES -->
+<h2>Pastries</h2>
+<div class="products">
+
+<div class="card" data-category="pastries">
+<img src="{{ url_for('static', filename='images/croissant.jpg') }}">
+<h3>Croissant</h3>
+<p>₹80</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Croissant">
+<input type="hidden" name="price" value="80">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="pastries">
+<img src="{{ url_for('static', filename='images/danish_pastry.jpg') }}">
+<h3>Danish Pastry</h3>
+<p>₹90</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Danish Pastry">
+<input type="hidden" name="price" value="90">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="pastries">
+<img src="{{ url_for('static', filename='images/puff_pastry.jpg') }}">
+<h3>Puff Pastry</h3>
+<p>₹70</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Puff Pastry">
+<input type="hidden" name="price" value="70">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="pastries">
+<img src="{{ url_for('static', filename='images/cream_roll.jpg') }}">
+<h3>Cream Roll</h3>
+<p>₹60</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Cream Roll">
+<input type="hidden" name="price" value="60">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="pastries">
+<img src="{{ url_for('static', filename='images/chocalatecake_roll.jpg') }}">
+<h3>Chocalate Cake Roll</h3>
+<p>₹40</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chocalate Cake Roll">
+<input type="hidden" name="price" value="40">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="pastries">
+<img src="{{ url_for('static', filename='images/swiss_roll.jpg') }}">
+<h3>Swiss Roll</h3>
+<p>₹60</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Cream Roll">
+<input type="hidden" name="price" value="60">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+<!-- CUPCAKES -->
+<h2>Cupcakes</h2>
+<div class="products">
+
+<div class="card" data-category="cupcakes">
+<img src="{{ url_for('static', filename='images/chocolate_cupcake.jpg') }}">
+<h3>Chocolate Cupcake</h3>
+<p>₹120/2pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chocolate Cupcake">
+<input type="hidden" name="price" value="120">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cupcakes">
+<img src="{{ url_for('static', filename='images/strawberry_cupcake.jpg') }}">
+<h3>Strawberry Cupcake</h3>
+<p>₹130/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Strawberry Cupcake">
+<input type="hidden" name="price" value="130">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cupcakes">
+<img src="{{ url_for('static', filename='images/vanilla_cupcake.jpg') }}">
+<h3>Vanilla Cupcake</h3>
+<p>₹110/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Vanilla Cupcake">
+<input type="hidden" name="price" value="110">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cupcakes">
+<img src="{{ url_for('static', filename='images/red_velvet_cupcake.jpg') }}">
+<h3>Red Velvet Cupcake</h3>
+<p>₹100/2pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Red Velvet Cupcake">
+<input type="hidden" name="price" value="100">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- COOKIES -->
+<h2>Cookies</h2>
+<div class="products">
+
+<div class="card" data-category="cookies">
+<img src="{{ url_for('static', filename='images/chocolate_chip_cookies.jpg') }}">
+<h3>Chocolate Chip Cookies</h3>
+<p>₹100/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chocolate Chip Cookies">
+<input type="hidden" name="price" value="100">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cookies">
+<img src="{{ url_for('static', filename='images/butter_cookies.jpg') }}">
+<h3>Butter Cookies</h3>
+<p>₹90/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Butter Cookies">
+<input type="hidden" name="price" value="90">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cookies">
+<img src="{{ url_for('static', filename='images/oatmeal_cookies.jpg') }}">
+<h3>Oatmeal Cookies</h3>
+<p>₹110/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Oatmeal Cookies">
+<input type="hidden" name="price" value="110">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="cookies">
+<img src="{{ url_for('static', filename='images/redvelvet_cookies.jpg') }}">
+<h3>Red velvet Cookies</h3>
+<p>₹150/2pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Red Velvet Cookies">
+<input type="hidden" name="price" value="150">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- DONUTS -->
+<h2>Donuts</h2>
+<div class="products">
+
+<div class="card" data-category="donuts">
+<img src="{{ url_for('static', filename='images/glazed_donut.jpg') }}">
+<h3>Glazed Donut</h3>
+<p>₹70</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Glazed Donut">
+<input type="hidden" name="price" value="70">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="donuts">
+<img src="{{ url_for('static', filename='images/chocolate_donut.jpg') }}">
+<h3>Chocolate Donut</h3>
+<p>₹80</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chocolate Donut">
+<input type="hidden" name="price" value="80">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="donuts">
+<img src="{{ url_for('static', filename='images/strawberry_donut.jpg') }}">
+<h3>Strawberry Donut</h3>
+<p>₹85</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Strawberry Donut">
+<input type="hidden" name="price" value="85">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- BREAD -->
+<h2>Bread</h2>
+<div class="products">
+
+<div class="card" data-category="bread">
+<img src="{{ url_for('static', filename='images/white_bread.jpg') }}">
+<h3>White Bread</h3>
+<p>₹40/1 pack</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="White Bread">
+<input type="hidden" name="price" value="40">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="bread">
+<img src="{{ url_for('static', filename='images/brown_bread.jpg') }}">
+<h3>Brown Bread</h3>
+<p>₹50/1 pack</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Brown Bread">
+<input type="hidden" name="price" value="50">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="bread">
+<img src="{{ url_for('static', filename='images/garlic_bread.jpg') }}">
+<h3>Garlic Bread</h3>
+<p>₹120/5 slices</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Garlic Bread">
+<input type="hidden" name="price" value="120">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="bread">
+<img src="{{ url_for('static', filename='images/banana_bread.jpg') }}">
+<h3>Banana Bread</h3>
+<p>₹150/1 pack</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Banana Bread">
+<input type="hidden" name="price" value="150">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+<!-- SWEETS -->
+<h2>Sweets</h2>
+<div class="products">
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/rasmalai.jpg') }}">
+<h3>Rasmalai</h3>
+<p>₹80/2pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Rasmalai">
+<input type="hidden" name="price" value="80">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/jamun.jpg') }}">
+<h3>Gulab Jamun</h3>
+<p>₹60/5pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Gulab Jamun">
+<input type="hidden" name="price" value="60">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/mladdu.jpg') }}">
+<h3>Motichoor Laddu</h3>
+<p>₹70/5pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Motichoor Laddu">
+<input type="hidden" name="price" value="70">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/bladdu.jpg') }}">
+<h3>Besan Laddu</h3>
+<p>₹65/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Besan Laddu">
+<input type="hidden" name="price" value="65">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/rasugulla.jpg') }}">
+<h3>Rasgulla</h3>
+<p>₹75/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Rasgulla">
+<input type="hidden" name="price" value="75">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/jalebi.jpg') }}">
+<h3>Jalebi</h3>
+<p>₹50/5pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Jalebi">
+<input type="hidden" name="price" value="50">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/kova.jpg') }}">
+<h3>Kova</h3>
+<p>₹90/3pc</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Kova">
+<input type="hidden" name="price" value="90">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="sweets">
+<img src="{{ url_for('static', filename='images/papadi.jpg') }}">
+<h3>Papadi</h3>
+<p>₹55</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Papadi">
+<input type="hidden" name="price" value="55">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- DESSERTS -->
+<h2>Desserts & Ice Cream</h2>
+<div class="products">
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/brownies.jpg') }}">
+<h3>Brownies</h3>
+<p>₹120</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Brownies">
+<input type="hidden" name="price" value="120">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/muffins.jpg') }}">
+<h3>Muffins</h3>
+<p>₹90</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Muffins">
+<input type="hidden" name="price" value="90">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/cheese_cake.jpg') }}">
+<h3>Cheesecake</h3>
+<p>₹180</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Cheesecake">
+<input type="hidden" name="price" value="180">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/mixedflavorice_cream.jpg') }}">
+<h3>Mixed Flavor Ice Cream</h3>
+<p>₹140</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Mixed Flavor Ice Cream">
+<input type="hidden" name="price" value="140">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/chocolateice_cream.jpg') }}">
+<h3>Chocolate Ice Cream</h3>
+<p>₹130</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chocolate Ice Cream">
+<input type="hidden" name="price" value="130">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/pistachioice_cream.jpg') }}">
+<h3>Pistachio Ice Cream</h3>
+<p>₹150</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Pistachio Ice Cream">
+<input type="hidden" name="price" value="150">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/mangoice_cream.jpg') }}">
+<h3>Mango Ice Cream</h3>
+<p>₹130</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Mango Ice Cream">
+<input type="hidden" name="price" value="130">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="desserts & ice cream">
+<img src="{{ url_for('static', filename='images/blueberryice_cream.jpg') }}">
+<h3>Blueberry Ice Cream</h3>
+<p>₹160</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Blueberry Ice Cream">
+<input type="hidden" name="price" value="160">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+<!-- BEVERAGES -->
+<h2>Beverages</h2>
+<div class="products">
+
+<div class="card" data-category="beverages">
+<img src="{{ url_for('static', filename='images/coffee.jpg') }}">
+<h3>Coffee</h3>
+<p>₹80</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Coffee">
+<input type="hidden" name="price" value="80">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="beverages">
+<img src="{{ url_for('static', filename='images/cappuccino.jpg') }}">
+<h3>Cappuccino</h3>
+<p>₹120</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Cappuccino">
+<input type="hidden" name="price" value="120">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="beverages">
+<img src="{{ url_for('static', filename='images/hot_chocolate.jpg') }}">
+<h3>Hot Chocolate</h3>
+<p>₹140</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Hot Chocolate">
+<input type="hidden" name="price" value="140">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- SNACKS -->
+<h2>Snacks & Fast Food</h2>
+<div class="products">
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/veg_sandwich.jpg') }}">
+<h3>Veg Sandwich</h3>
+<p>₹70</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Veg Sandwich">
+<input type="hidden" name="price" value="70">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/veg_puff.jpg') }}">
+<h3>Veg Puff</h3>
+<p>₹35</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Veg Puff">
+<input type="hidden" name="price" value="35">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/samosa.jpg') }}">
+<h3>Samosa</h3>
+<p>₹15</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Samosa">
+<input type="hidden" name="price" value="15">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/egg_puff.jpg') }}">
+<h3>Egg Puff</h3>
+<p>₹45</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Egg Puff">
+<input type="hidden" name="price" value="45">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/chicken_puff.jpg') }}">
+<h3>Chicken Puff</h3>
+<p>₹60</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chicken Puff">
+<input type="hidden" name="price" value="60">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/veg_burger.jpg') }}">
+<h3>Veg Burger</h3>
+<p>₹90/Large</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Veg Burger">
+<input type="hidden" name="price" value="90">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/chicken_burger.jpg') }}">
+<h3>Chicken Burger</h3>
+<p>₹120/Large</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chicken Burger">
+<input type="hidden" name="price" value="120">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/french_fries.jpg') }}">
+<h3>French Fries</h3>
+<p>₹80/1 pack</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="French Fries">
+<input type="hidden" name="price" value="80">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/mushroom_pizza.jpg') }}">
+<h3>Mushroom Pizza</h3>
+<p>₹380/Large</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Mushroom Pizza">
+<input type="hidden" name="price" value="220">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/cheesecorn_pizza.jpg') }}">
+<h3>Cheese Corn Pizza</h3>
+<p>₹240/small</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Cheese Corn Pizza">
+<input type="hidden" name="price" value="240">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/paneer_pizza.jpg') }}">
+<h3>Paneer Pizza</h3>
+<p>₹250/small</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Paneer Pizza">
+<input type="hidden" name="price" value="250">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="snacks & fastfood">
+<img src="{{ url_for('static', filename='images/chicken_pizza.jpg') }}">
+<h3>Chicken Pizza</h3>
+<p>₹280</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chicken Pizza">
+<input type="hidden" name="price" value="280">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- COLD DRINKS -->
+<h2>Cold Drinks</h2>
+<div class="products">
+
+<div class="card" data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/pepsi.jpg') }}">
+<h3>Pepsi</h3>
+<p>₹40</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Pepsi">
+<input type="hidden" name="price" value="40">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/sprite.jpg') }}">
+<h3>Sprite</h3>
+<p>₹40</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Sprite">
+<input type="hidden" name="price" value="40">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/Diet_coke.jpg') }}">
+<h3>Diet Coke</h3>
+<p>₹50</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Diet Coke">
+<input type="hidden" name="price" value="50">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/maaza.jpg') }}">
+<h3>Maaza</h3>
+<p>₹35/350ml</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Maaza">
+<input type="hidden" name="price" value="35">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/mountain_dew.jpg') }}">
+<h3>Mountain Dew</h3>
+<p>₹55</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Mountain Dew">
+<input type="hidden" name="price" value="20">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/red bull.jpg') }}">
+<h3>Red Bull</h3>
+<p>₹80</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Red Bull">
+<input type="hidden" name="price" value="120">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="colddrinks">
+<img src="{{ url_for('static', filename='images/bisleri_water.jpg') }}">
+<h3>Bisleri Water</h3>
+<p>₹20/1L</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Bisleri Water">
+<input type="hidden" name="price" value="20">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+
+<!-- CHIPS -->
+<h2>Chips</h2>
+<div class="products">
+
+<div class="card"  data-category="chips">
+<img src="{{ url_for('static', filename='images/potato_chips.jpg') }}">
+<h3>Potato Chips</h3>
+<p>₹70/100gm</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Potato Chips">
+<input type="hidden" name="price" value="30">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card"  data-category="chips">
+<img src="{{ url_for('static', filename='images/mixture.jpg') }}">
+<h3>Mixture</h3>
+<p>₹60/100gm</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Mixture">
+<input type="hidden" name="price" value="30">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+<div class="card" data-category="chips">
+<img src="{{ url_for('static', filename='images/banana_chips.jpg') }}">
+<h3>Banana Chips</h3>
+<p>₹95/100gm</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Banana Chips">
+<input type="hidden" name="price" value="35">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+
+<div class="card" data-category="chips">
+<img src="{{ url_for('static', filename='images/chekodi.jpg') }}">
+<h3>Chekodi</h3>
+<p>₹65/100gm</p>
+<form action="/add_to_cart" method="POST">
+<input type="hidden" name="name" value="Chekodi">
+<input type="hidden" name="price" value="35">
+<input type="number" name="quantity" value="1" min="1" class="qty">
+<button type="submit">Add to Cart</button>
+</form>
+</div>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+

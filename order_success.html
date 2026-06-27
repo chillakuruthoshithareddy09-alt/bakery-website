@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Receipt</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #a86017, #f4a261);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 65%;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2a9d8f;
+        }
+
+        .section {
+            background: #f8f5f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            color: #e76f51;
+        }
+
+        .details p {
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #e76f51;
+            color: white;
+        }
+
+        td {
+            background-color: #fffaf7;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 22px;
+            margin-top: 15px;
+            color: #264653;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 15px 10px;
+            padding: 12px 20px;
+            background: #2a9d8f;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #21867a;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎉 Order Placed Successfully!</h1>
+
+    <!-- 🔹 CUSTOMER DETAILS -->
+    <div class="section details">
+        <h3>Customer Details</h3>
+        <p><b>Order ID:</b> {{ order_id }}</p>
+        <p><b>Name:</b> {{ customer_name }}</p>
+        <p><b>Phone:</b> {{ phone }}</p>
+        <p><b>Address:</b> {{ address }}</p>
+        <p><b>Payment Method:</b> {{ payment }}</p>
+        <p><b>Date:</b> {{ date_time }}</p>
+    </div>
+
+    <!-- 🔹 BILL DETAILS -->
+    <div class="section">
+        <h3>🧾 Bill Details</h3>
+
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.price * item.quantity }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="total">
+            <b>Total Bill: ₹{{ total }}</b>
+        </div>
+    </div>
+
+    <!-- 🔹 BUTTONS -->
+    <div class="center">
+        <button onclick="printBill()" class="btn">🖨 Print</button>
+        <a href="/" class="btn">🏠 Home</a>
+    </div>
+
+</div>
+
+<!-- 🔹 PRINT SCRIPT -->
+<script>
+function printBill() {
+    window.print();
+}
+</script>
+
+</body>
+</html>

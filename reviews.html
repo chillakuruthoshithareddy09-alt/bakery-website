@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reviews</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h2 class="title">⭐ Customer Reviews</h2>
+
+<!-- FORM -->
+<div class="review-form">
+    <form action="/add_review" method="POST">
+        <input name="name" placeholder="Your Name" required>
+        <textarea name="message" placeholder="Write feedback..." required></textarea>
+
+        <select name="rating">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+        </select>
+
+        <button class="btn">Submit</button>
+    </form>
+</div>
+
+<!-- SLIDER -->
+<div class="slider">
+
+    {% for r in reviews %}
+    <div class="review-card">
+
+        <img src="{{ url_for('static', filename='images/' + r.img) }}" class="avatar">
+
+        <h3>{{ r.name }}</h3>
+
+        <div class="stars">
+            {% for i in range(r.rating|int) %}⭐{% endfor %}
+        </div>
+
+        <p>{{ r.message }}</p>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

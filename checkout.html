@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="checkout-container">
+
+    <h1 class="title">🧾 Checkout</h1>
+
+    <!-- 🛒 ITEMS BOX -->
+    <div class="items-box">
+
+        <h3>🛒 Your Items</h3>
+
+        <table class="bill-table">
+            <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+            {% for item in cart %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.price * item.quantity }}</td>
+            </tr>
+            {% endfor %}
+
+            <tr class="grand">
+                <td colspan="3">Total</td>
+                <td>₹{{ total }}</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <hr>
+
+    <!-- 📝 USER DETAILS FORM -->
+    <h2>Enter Details</h2>
+
+    <form action="/place_order" method="POST">
+
+        <input type="text" name="customer_name" placeholder="Your Name" required>
+
+        <input type="text" name="phone" placeholder="Phone Number" required>
+
+        <textarea name="address" placeholder="Address" required></textarea>
+
+<h3>Payment Method</h3>
+
+<label>
+  <input type="radio" name="payment" onclick="showPayment('cod')" required>
+  COD
+</label>
+
+<label>
+  <input type="radio" name="payment" onclick="showPayment('upi')">
+  UPI
+</label>
+
+<label>
+  <input type="radio" name="payment" onclick="showPayment('card')">
+  Card
+</label>
+
+<!-- UPI -->
+<div id="upiField" style="display:none;">
+  <input type="text" id="upiInput" placeholder="Enter UPI ID (example@okaxis)">
+</div>
+
+<!-- CARD -->
+<div id="cardField" style="display:none;">
+  <input type="text" id="cardNumber" placeholder="Card Number"><br>
+  <input type="text" id="cvv" placeholder="CVV"><br>
+</div>
+
+<button type="submit">Place Order</button>
+<!-- ⚠️ Put JS at the END of body -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

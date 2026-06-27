@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - Golden Crust Bakery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Golden Crust Bakery</h1>
+    <nav>
+    <a href="/">Home</a>
+    <a href="/products">Menu</a>
+    <a href="/cart">Cart 🛒</a>
+    <a href="/contact">Contact</a>
+    <a href="/about">About</a>
+</nav>
+</header>
+
+<!-- Contact Section -->
+<section class="contact">
+
+    <h2>Contact Us</h2>
+
+    <p><strong>📍 Address:</strong> Rajampet</p>
+    <p><strong>📞 Phone:</strong> 9876543210</p>
+    <p><strong>📧 Email:</strong> goldencrust@gmail.com</p>
+
+    <!-- Contact Form -->
+    <form>
+        <input type="text" placeholder="Your Name" required><br><br>
+        <input type="email" placeholder="Your Email" required><br><br>
+        <textarea placeholder="Your Message" required></textarea><br><br>
+        <button type="submit">Send Message</button>
+    </form>
+
+</section>
+
+<!-- Footer -->
+<footer style="text-align:center; padding:10px;">
+    <p>Golden Crust Bakery | Rajampet</p>
+</footer>
+
+</body>
+</html>
